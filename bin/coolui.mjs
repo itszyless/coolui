@@ -138,7 +138,7 @@ async function main() {
   }
   if (command === 'login') {
     const key = rest[0]?.trim()
-    if (!/^cool_[a-z0-9]{32}$/.test(key ?? '')) throw new Problem('That does not look like a coolui key. It starts with "cool_".')
+    if (!/^(cool_[a-z0-9]{32}|COOLUI-[0-9A-F-]{36})$/i.test(key ?? '')) throw new Problem('That does not look like a coolui key. It starts with "COOLUI-".')
     const res = await fetch(`${site}/api/license`, { headers: { authorization: `Bearer ${key}` } }).catch(() => null)
     if (!res) throw new Problem(`Could not reach ${site}. Check your connection and try again.`)
     if (res.status === 401) throw new Problem('That key is not valid or has expired.')

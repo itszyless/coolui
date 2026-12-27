@@ -66,15 +66,19 @@ test('unknown names and missing keys fail without writing', async () => {
   assert.deepEqual(await readdir(join(dir, 'src')), [])
 })
 
-test('login stores a key privately and unlocks Pro files', async () => {
+test('login stores a key privately and unlocks Pro files', async (t) => {
+  const bought = 'COOLUI-1C285B2D-6CE6-4BC7-B8BE-ADB6A7E304DA'
   const server = createServer((req, res) => {
-    if (req.headers.authorization !== `Bearer ${key}`) return res.writeHead(401).end()
+    if (![key, bought].some((k) => req.headers.authorization === `Bearer ${k}`)) return res.writeHead(401).end()
     res.setHeader('content-type', 'application/json')
     res.end(JSON.stringify(req.url === '/api/license' ? { plan: 'pro' } : { files: [{ path: req.url.includes('knot') ? 'components/coolui/../../Evil.tsx' : 'components/coolui/AuroraVeil.tsx', content: 'veil' }] }))
   }).listen(0)
+  t.after(() => server.close())
   const env = { COOLUI_URL: `http://localhost:${server.address().port}` }
   const dir = await project()
   assert.equal((await run(dir, ['login', `cool_${'b'.repeat(32)}`], env)).code, 1)
+  assert.match((await run(dir, ['login', 'nonsense'], env)).err, /does not look like/)
+  assert.equal((await run(dir, ['login', bought], env)).code, 0)
   assert.equal((await run(dir, ['login', key], env)).code, 0)
   if (process.platform !== 'win32') assert.equal((await stat(join(dir, 'config/coolui/key'))).mode & 0o777, 0o600)
   assert.equal((await run(dir, ['add', 'aurora-veil'], env)).code, 0)
@@ -82,7 +86,6 @@ test('login stores a key privately and unlocks Pro files', async () => {
   const bad = await run(dir, ['add', 'knot-wire'], env)
   assert.equal(bad.code, 1)
   assert.match(bad.err, /unexpected file name/)
-  server.close()
 })
 
 test('skill installs into the project', async () => {
