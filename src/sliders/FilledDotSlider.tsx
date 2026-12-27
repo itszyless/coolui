@@ -1,0 +1,127 @@
+'use client'
+
+import { useState, type CSSProperties } from 'react'
+
+const css = `
+.cool-filled-dot-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 240px;
+  max-width: 100%;
+  height: 40px;
+}
+.cool-filled-dot-slider input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.cool-filled-dot-slider-rail {
+  width: 100%;
+}
+.cool-filled-dot-slider-thumb {
+  position: absolute;
+  left: calc(var(--v) * 100%);
+  top: 50%;
+  translate: -50% -50%;
+  box-sizing: border-box;
+  transition:
+    scale 0.25s,
+    width 0.25s,
+    height 0.25s,
+    background 0.25s,
+    box-shadow 0.25s;
+}
+.cool-filled-dot-slider:has(:focus-visible) {
+  outline: 2px solid var(--color);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+.cool-filled-dot-slider-rail {
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--color) calc(var(--v) * 100%), #3f3f46 0);
+}
+.cool-filled-dot-slider-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+}
+.cool-filled-dot-slider:is(:hover, :active, [data-active]) .cool-filled-dot-slider-thumb {
+  scale: 1.35;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cool-filled-dot-slider,
+  .cool-filled-dot-slider *,
+  .cool-filled-dot-slider::before,
+  .cool-filled-dot-slider::after,
+  .cool-filled-dot-slider *::before,
+  .cool-filled-dot-slider *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+`
+
+export interface FilledDotSliderProps {
+  /** Leave this out and the slider keeps its own value. */
+  value?: number
+  defaultValue?: number
+  onChange?: (value: number) => void
+  min?: number
+  max?: number
+  step?: number
+  label: string
+  color?: string
+  /** Holds the pressed look. */
+  active?: boolean
+}
+
+/** A dot grows under your finger along a bar that fills. Arrow keys work, because there is a native range input inside. */
+export function FilledDotSlider({
+  value,
+  defaultValue = 40,
+  onChange,
+  min = 0,
+  max = 100,
+  step = 1,
+  label,
+  color = '#a5b4fc',
+  active,
+}: FilledDotSliderProps) {
+  const [own, setOwn] = useState(defaultValue)
+  const now = value ?? own
+
+  return (
+    <div
+      className="cool-filled-dot-slider"
+      data-active={active || undefined}
+      style={{ '--v': (now - min) / (max - min || 1), '--color': color } as CSSProperties}
+    >
+      <style href="cool-filled-dot-slider" precedence="medium">
+        {css}
+      </style>
+      <span className="cool-filled-dot-slider-rail" />
+      <span className="cool-filled-dot-slider-thumb" aria-hidden="true"></span>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={now}
+        aria-label={label}
+        onChange={(e) => {
+          setOwn(Number(e.target.value))
+          onChange?.(Number(e.target.value))
+        }}
+      />
+    </div>
+  )
+}

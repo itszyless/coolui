@@ -1,21 +1,21 @@
-# bopui
+# coolui
 
-React components that move, for the moments in an AI interface that usually sit still: thinking, listening, drawing a picture.
+1,671 animated React components with some cool in them. 1,105 are free and in this repository.
 
-You get the source, not a dependency. Each component is one or two readable files that need React 19 and nothing else.
+You get the source, not a dependency. Each component is one to three readable files that need React 19 and nothing else.
 
-**[See them all](https://bopui.pages.dev)**
+**[See them all](https://coolui.pages.dev)**
 
 ## Add one
 
 ```bash
-npx https://bopui.pages.dev/bopui.tgz add halo-edge
+npx https://coolui.pages.dev/coolui.tgz add halo-edge
 ```
 
-This copies `HaloEdge.tsx` into `src/components/bopui`. Then:
+This copies `HaloEdge.tsx` into `src/components/coolui`. Then:
 
 ```tsx
-import { HaloEdge } from './components/bopui/HaloEdge'
+import { HaloEdge } from './components/coolui/HaloEdge'
 
 <HaloEdge active={isGenerating} radius={16}>
   <PromptBox />
@@ -25,32 +25,56 @@ import { HaloEdge } from './components/bopui/HaloEdge'
 With shadcn:
 
 ```bash
-npx shadcn@latest add https://bopui.pages.dev/r/halo-edge.json
+npx shadcn@latest add https://coolui.pages.dev/r/halo-edge.json
 ```
 
 ## Teach your agent
 
 ```bash
-npx https://bopui.pages.dev/bopui.tgz skill
+npx https://coolui.pages.dev/coolui.tgz skill
 ```
 
-This installs a skill for Claude Code in `.claude/skills/bopui`. Then ask for `bopui review` or `bopui apply`.
+This installs a skill for Claude Code in `.claude/skills/coolui`. Then ask for `coolui review` or `coolui apply`.
 
-## Components
+## Find one
 
-| Name | What it does |
-| --- | --- |
-| Halo edge | Light that travels a border |
-| Pulse orb | A small sphere that looks busy |
-| Droplet menu | Buttons that split like liquid |
-| Echo bars | A voice, drawn as it speaks |
-| Prism ring | Strands of light that bend |
-| Pixel bloom | A loader that grows a picture |
-| Pull field | Dots that lean toward you |
-| Near dial | Knows where you are, and how near |
-| Pace reader | Notices when someone is rushing |
+```bash
+npx https://coolui.pages.dev/coolui.tgz list
+npx https://coolui.pages.dev/coolui.tgz search heart
+npx https://coolui.pages.dev/coolui.tgz add --group loaders
+```
 
-[bopui Pro](https://bopui.pages.dev/pro) adds six more components and the Studio.
+| Group | What for | Free | Pro |
+| --- | --- | --- | --- |
+| [Signature](https://coolui.pages.dev/components/signature) | The hand-tuned originals, each with its own idea. | 9 | 6 |
+| [Backgrounds](https://coolui.pages.dev/components/backgrounds) | Live patterns for heroes, empty states and anything that feels bare. | 108 | 68 |
+| [Solids](https://coolui.pages.dev/components/solids) | Turning 3D shapes on a plain canvas. No WebGL and no three.js. | 7 | 77 |
+| [Loaders](https://coolui.pages.dev/components/loaders) | Small signs of life for the seconds before an answer. | 99 | 33 |
+| [Voice](https://coolui.pages.dev/components/voice) | Ways to draw someone speaking. Feed them a level from 0 to 1. | 42 | 28 |
+| [Text entrances](https://coolui.pages.dev/components/text-entrances) | Headlines that arrive instead of just being there. | 70 | 32 |
+| [Living text](https://coolui.pages.dev/components/living-text) | Words that keep moving, for status lines and quiet emphasis. | 32 | 8 |
+| [Buttons](https://coolui.pages.dev/components/buttons) | Native buttons with a reaction worth hovering for. | 72 | 40 |
+| [Cards](https://coolui.pages.dev/components/cards) | Content cards that answer when someone comes near. | 42 | 21 |
+| [Frames](https://coolui.pages.dev/components/frames) | Edges that move. Wrap a card, an input or a button in one. | 42 | 14 |
+| [Reveals](https://coolui.pages.dev/components/reveals) | Ways to uncover a picture, a video or a whole section. | 48 | 22 |
+| [Faces](https://coolui.pages.dev/components/faces) | Small characters for assistants, empty states and error pages. | 48 | 32 |
+| [Pointer trails](https://coolui.pages.dev/components/trails) | Things that follow, flee or fall from the pointer. | 36 | 28 |
+| [Charts](https://coolui.pages.dev/components/charts) | Small charts that build themselves. Plain SVG, no chart library. | 35 | 19 |
+| [Progress](https://coolui.pages.dev/components/progress) | Meters and gauges that make waiting feel like moving. | 48 | 15 |
+| [Counters](https://coolui.pages.dev/components/counters) | Numbers that show they have changed. | 30 | 12 |
+| [Tabs](https://coolui.pages.dev/components/tabs) | Tab bars whose marker has somewhere to be. | 35 | 13 |
+| [Toasts](https://coolui.pages.dev/components/toasts) | Messages that arrive politely and show how long they will stay. | 35 | 13 |
+| [Status](https://coolui.pages.dev/components/status) | Tiny signals for live, busy, typing and done. | 35 | 13 |
+| [Skeletons](https://coolui.pages.dev/components/skeletons) | The outline of what is coming, so nothing jumps when it lands. | 40 | 14 |
+| [Text fields](https://coolui.pages.dev/components/inputs) | Inputs whose labels move out of the way with manners. | 36 | 13 |
+| [Switches](https://coolui.pages.dev/components/switches) | On and off, with a little character in between. | 48 | 15 |
+| [Checkboxes](https://coolui.pages.dev/components/checkboxes) | Native checkboxes with a tick you will want to press twice. | 42 | 12 |
+| [Sliders](https://coolui.pages.dev/components/sliders) | Native range inputs in shapes you have not seen. | 36 | 13 |
+| [Accordions](https://coolui.pages.dev/components/accordions) | Questions and answers that open and close smoothly, both ways. | 30 | 5 |
+
+Everything in a group takes the same props, so you can swap one for another by changing the import.
+
+[coolui Pro](https://coolui.pages.dev/pro) adds 566 more components and the Studio.
 
 ## Good to know
 
@@ -62,7 +86,7 @@ This installs a skill for Claude Code in `.claude/skills/bopui`. Then ask for `b
 
 ```bash
 npm install
-npm run build
+npm run typecheck
 npm test
 ```
 

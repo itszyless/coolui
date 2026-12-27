@@ -58,7 +58,7 @@ export function DropletMenu({
   const style = { '--drop': `${size}px`, '--drop-time': `${duration}s`, '--drop-color': color } as CSSProperties
   return (
     <div className="droplet" data-open={open} style={style} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
-      <style href="bopui-droplet-menu" precedence="default">{css}</style>
+      <style href="coolui-droplet-menu" precedence="default">{css}</style>
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
         <filter id={id} x="-300%" y="-300%" width="700%" height="700%" colorInterpolationFilters="sRGB">
           <feGaussianBlur in="SourceGraphic" stdDeviation={cling} result="blur" />

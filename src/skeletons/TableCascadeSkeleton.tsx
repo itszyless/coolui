@@ -1,0 +1,91 @@
+'use client'
+
+import { type CSSProperties } from 'react'
+
+const css = `
+.cool-table-cascade-skeleton {
+  position: relative;
+  width: 240px;
+  height: 150px;
+}
+.cool-table-cascade-skeleton i {
+  position: absolute;
+  left: var(--x);
+  background: var(--color);
+}
+.cool-table-cascade-skeleton i {
+  animation: cool-table-cascade-skeleton-go var(--time) ease-in-out infinite;
+  animation-delay: calc(var(--i) * 90ms);
+}
+@keyframes cool-table-cascade-skeleton-go {
+  0%,
+  60%,
+  100% {
+    background: var(--color);
+  }
+  25% {
+    background: var(--light);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cool-table-cascade-skeleton,
+  .cool-table-cascade-skeleton *,
+  .cool-table-cascade-skeleton::before,
+  .cool-table-cascade-skeleton::after,
+  .cool-table-cascade-skeleton *::before,
+  .cool-table-cascade-skeleton *::after {
+    animation: none !important;
+  }
+}
+`
+
+/** Left, top, width, height and corner radius of each block, in px. */
+const blocks = [
+  [0, 0, 80, 12, 5],
+  [100, 0, 60, 12, 5],
+  [180, 0, 60, 12, 5],
+  [0, 31, 80, 12, 5],
+  [100, 31, 60, 12, 5],
+  [180, 31, 60, 12, 5],
+  [0, 62, 80, 12, 5],
+  [100, 62, 60, 12, 5],
+  [180, 62, 60, 12, 5],
+  [0, 93, 80, 12, 5],
+  [100, 93, 60, 12, 5],
+  [180, 93, 60, 12, 5],
+  [0, 124, 80, 12, 5],
+  [100, 124, 60, 12, 5],
+  [180, 124, 60, 12, 5],
+]
+
+export interface TableCascadeSkeletonProps {
+  label?: string
+  color?: string
+  /** The brightest it gets. */
+  light?: string
+  duration?: number
+}
+
+/** Blocks brighten one after another over a table that is still loading. */
+export function TableCascadeSkeleton({
+  label = 'Loading',
+  color = '#27272a',
+  light = '#52525b',
+  duration = 1.8,
+}: TableCascadeSkeletonProps) {
+  return (
+    <div
+      role="status"
+      aria-label={label}
+      className="cool-table-cascade-skeleton"
+      style={{ '--color': color, '--light': light, '--time': `${duration}s` } as CSSProperties}
+    >
+      <style href="cool-table-cascade-skeleton" precedence="medium">
+        {css}
+      </style>
+      {blocks.map(([x, top, width, height, borderRadius], i) => (
+        <i key={i} style={{ '--x': `${x}px`, '--i': i, top, width, height, borderRadius } as CSSProperties} />
+      ))}
+    </div>
+  )
+}

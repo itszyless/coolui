@@ -53,7 +53,7 @@ export function HaloEdge({
   } as CSSProperties
   return (
     <div className="halo" data-active={active} data-motion={motion} style={style}>
-      <style href="bopui-halo-edge" precedence="default">{css}</style>
+      <style href="coolui-halo-edge" precedence="default">{css}</style>
       {children}
       <span className="halo-clip" aria-hidden="true">
         <span className="halo-blur">
