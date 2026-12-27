@@ -1,0 +1,21 @@
+{
+  "name": "bopui",
+  "version": "0.1.0",
+  "description": "React components that move: light, voice, loading and pointer effects for AI interfaces.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://bopui.pages.dev",
+  "repository": { "type": "git", "url": "git+https://github.com/itszyless/bopui.git" },
+  "keywords": ["react", "components", "animation", "ai", "ui", "motion", "shadcn"],
+  "bin": { "bopui": "bin/bopui.mjs" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }, "./registry.json": "./registry.json" },
+  "files": ["bin", "dist", "src", "skills", "registry.json"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": { "build": "tsc -p tsconfig.json", "test": "node --test test/*.test.mjs", "prepack": "npm run build" },
+  "peerDependencies": { "react": ">=19" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": { "@types/react": "^19.3.4", "react": "^19.3.1", "typescript": "^7.1.2" }
+}
