@@ -1,10 +1,14 @@
+[![coolui](.github/cover.png)](https://coolui.pages.dev)
+
 # coolui
 
 1,671 animated React components with some cool in them. 1,105 are free and in this repository.
 
 You get the source, not a dependency. Each component is one to three readable files that need React 19 and nothing else.
 
-**[See them all](https://coolui.pages.dev)**
+**[See them all](https://coolui.pages.dev)** · [How to use](https://coolui.pages.dev/how-to-use) · [Pro](https://coolui.pages.dev/pro)
+
+[![Some of the components](.github/components.png)](https://coolui.pages.dev/components)
 
 ## Add one
 
