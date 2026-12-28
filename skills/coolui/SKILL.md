@@ -12,7 +12,7 @@ React 19 components that are copied into the project as source. No runtime packa
 Run this from the project root. It copies the component and the helpers it needs into `src/components/coolui` (or `components/coolui` when there is no `src`).
 
 ```bash
-npx https://coolui.pages.dev/coolui.tgz add halo-edge
+npx itszyless/coolui add halo-edge
 ```
 
 - Several at once: `add halo-edge chasing-ring`
@@ -20,7 +20,7 @@ npx https://coolui.pages.dev/coolui.tgz add halo-edge
 - Another folder: `--dir app/ui/coolui`
 - Files the user has edited are kept. Only pass `--force` when they ask for it.
 - shadcn projects can use `npx shadcn@latest add https://coolui.pages.dev/r/halo-edge.json`
-- Pro components need a licence key, saved once with `coolui login <key>` or set as `COOLUI_KEY`. If a Pro component is refused, tell the user and offer the closest free one. Never write a key into the project.
+- Pro components need a licence key, saved once with `npx itszyless/coolui login <key>` or set as `COOLUI_KEY`. If a Pro component is refused, tell the user and offer the closest free one. Never write a key into the project.
 
 Then import from the copied file:
 
@@ -33,9 +33,9 @@ import { HaloEdge } from './components/coolui/HaloEdge'
 There are 1,671: 1,105 free and 566 Pro. Never guess a name. Look it up:
 
 ```bash
-npx https://coolui.pages.dev/coolui.tgz list            # the groups
-npx https://coolui.pages.dev/coolui.tgz list loaders    # everything in one group
-npx https://coolui.pages.dev/coolui.tgz search heart    # by name or description
+npx itszyless/coolui list            # the groups
+npx itszyless/coolui list loaders    # everything in one group
+npx itszyless/coolui search heart    # by name or description
 ```
 
 | Group | What for | How many |

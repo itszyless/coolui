@@ -13,10 +13,10 @@ You get the source, not a dependency. Each component is one to three readable fi
 ## Add one
 
 ```bash
-npx https://coolui.pages.dev/coolui.tgz add halo-edge
+npx itszyless/coolui add halo-edge
 ```
 
-This copies `HaloEdge.tsx` into `src/components/coolui`. Then:
+It runs straight from this repository, so you need Git installed. It copies `HaloEdge.tsx` into `src/components/coolui`. Then:
 
 ```tsx
 import { HaloEdge } from './components/coolui/HaloEdge'
@@ -35,7 +35,7 @@ npx shadcn@latest add https://coolui.pages.dev/r/halo-edge.json
 ## Teach your agent
 
 ```bash
-npx https://coolui.pages.dev/coolui.tgz skill
+npx itszyless/coolui skill
 ```
 
 This installs a skill for Claude Code in `.claude/skills/coolui`. Then ask for `coolui review` or `coolui apply`.
@@ -43,9 +43,9 @@ This installs a skill for Claude Code in `.claude/skills/coolui`. Then ask for `
 ## Find one
 
 ```bash
-npx https://coolui.pages.dev/coolui.tgz list
-npx https://coolui.pages.dev/coolui.tgz search heart
-npx https://coolui.pages.dev/coolui.tgz add --group loaders
+npx itszyless/coolui list
+npx itszyless/coolui search heart
+npx itszyless/coolui add --group loaders
 ```
 
 | Group | What for | Free | Pro |

@@ -14,12 +14,12 @@ const bold = (s) => (color ? `\x1b[1m${s}\x1b[0m` : s)
 
 const help = `${bold('coolui')} adds animated React components to your project.
 
-  coolui list [group]          Show the groups, or everything in one
-  coolui search <words>        Find components by name or description
-  coolui add <name...>         Copy components into your project
-  coolui skill                 Install the agent skill in this project
-  coolui login <key>           Save your Pro licence key on this machine
-  coolui logout                Remove the saved key
+  npx itszyless/coolui list [group]          Show the groups, or everything in one
+  npx itszyless/coolui search <words>        Find components by name or description
+  npx itszyless/coolui add <name...>         Copy components into your project
+  npx itszyless/coolui skill                 Install the agent skill in this project
+  npx itszyless/coolui login <key>           Save your Pro licence key on this machine
+  npx itszyless/coolui logout                Remove the saved key
 
 Options
   --dir <path>    Where to put the files (default: src/components/coolui)
@@ -50,7 +50,7 @@ const savedKey = async () => (process.env.COOLUI_KEY ?? (await read(keyFile)))?.
 
 async function proFiles(item) {
   const key = await savedKey()
-  if (!key) throw new Problem(`${item.name} is part of Pro. Run "coolui login <key>" first, or see ${site}/pro`)
+  if (!key) throw new Problem(`${item.name} is part of Pro. Run "npx itszyless/coolui login <key>" first, or see ${site}/pro`)
   let res
   try {
     res = await fetch(`${site}/r/pro/${item.slug}.json`, { headers: { authorization: `Bearer ${key}` } })
@@ -62,7 +62,7 @@ async function proFiles(item) {
 
 const groupNamed = (id) => {
   const group = groups.find((g) => plain(g.id) === plain(id) || plain(g.name) === plain(id))
-  if (!group) throw new Problem(`There is no group called "${id}". Run "coolui list" to see them.`)
+  if (!group) throw new Problem(`There is no group called "${id}". Run "npx itszyless/coolui list" to see them.`)
   return group
 }
 const show = (list) => {
@@ -77,11 +77,11 @@ async function add(names, { dir, force, group }) {
     names = [...names, ...all.filter((i) => key || i.tier === 'free').map((i) => i.slug)]
     if (!key && all.some((i) => i.tier === 'pro')) console.log(dim(`Adding the free ones. ${all.filter((i) => i.tier === 'pro').length} more in this group need Pro.`))
   }
-  if (!names.length) throw new Problem('Name at least one component, for example: coolui add halo-edge')
+  if (!names.length) throw new Problem('Name at least one component, for example: npx itszyless/coolui add halo-edge')
   const picked = names.map((name) => {
     const wanted = plain(name)
     const item = registry.find((i) => plain(i.slug) === wanted || plain(i.component) === wanted)
-    if (!item) throw new Problem(`There is no component called "${name}". Try "coolui search ${name.split(/[-\s]/)[0]}".`)
+    if (!item) throw new Problem(`There is no component called "${name}". Try "npx itszyless/coolui search ${name.split(/[-\s]/)[0]}".`)
     return item
   })
   const target = resolve(dir ?? ((await isDir('src')) ? 'src/components/coolui' : 'components/coolui'))
@@ -117,15 +117,15 @@ async function main() {
   if (values.help || !command || command === 'help') return console.log(help)
   if (command === 'list') {
     if (rest[0]) return show(registry.filter((i) => i.group === groupNamed(rest[0]).id))
-    console.log(`${registry.length} components in ${groups.length} groups. See one with: coolui list loaders\n`)
+    console.log(`${registry.length} components in ${groups.length} groups. See one with: npx itszyless/coolui list loaders\n`)
     for (const g of groups) console.log(`  ${g.id.padEnd(16)}${String(registry.filter((i) => i.group === g.id).length).padStart(4)}  ${dim(g.blurb)}`)
     return
   }
   if (command === 'search') {
     const words = rest.join(' ').toLowerCase().split(/\s+/).filter(Boolean)
-    if (!words.length) throw new Problem('Say what to look for, for example: coolui search heart')
+    if (!words.length) throw new Problem('Say what to look for, for example: npx itszyless/coolui search heart')
     const found = registry.filter((i) => words.every((w) => `${i.slug} ${i.group} ${i.description}`.toLowerCase().includes(w)))
-    if (!found.length) throw new Problem('Nothing matches that. "coolui list" shows the groups.')
+    if (!found.length) throw new Problem('Nothing matches that. "npx itszyless/coolui list" shows the groups.')
     show(found.slice(0, 40))
     if (found.length > 40) console.log(dim(`\n  and ${found.length - 40} more. Add a word to narrow it down.`))
     return
